@@ -326,7 +326,7 @@
       'hero.amona': '«Amona» significa abuela en euskera.',
       'hero.figure': 'Marco AmonaVision con la foto de un niño en la pantalla y cuatro botones',
 
-      'idea.title': 'La familia habla en el grupo. La abuela no está.',
+      'idea.title': 'La familia habla en el grupo. La abuela se lo pierde.',
       'idea.lead': 'Hoy las familias hablan en grupos de chat, con fotos, notas de voz y vídeos en lugar de llamadas y cartas. Quien no tiene smartphone se lo pierde todo.',
       'stat1.num': '74 %',
       'stat1.text': 'de las personas mayores de 75 años no usan smartphone',
