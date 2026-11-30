@@ -67,7 +67,7 @@
   let micStream = null;
   let visible = true;
 
-  // The sample voice notes are recorded in both page languages.
+  // The sample voice notes are recorded in each page language.
   const voiceUrl = v => v.url || `media/voice/${AV.lang}/${v.key}.mp3`;
   const now = () => performance.now();
   const clock = () => new Date().toTimeString().slice(0, 5);

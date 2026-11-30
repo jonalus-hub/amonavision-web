@@ -4,7 +4,7 @@ The website of AmonaVision, a digital photo frame for older people without a
 smartphone: they see the family's photos, videos and voice messages, and reply
 with their own voice at the press of a button.
 
-**Live:** https://jonalus-hub.github.io/amonavision-web/ (German and English)
+**Live:** https://jonalus-hub.github.io/amonavision-web/ (German, English and Spanish)
 
 The page explains the idea and includes a **demo you can use**: the frame with
 its four buttons next to the family's group chat. Send a photo, play a voice
@@ -46,7 +46,7 @@ Then open http://localhost:8000. The microphone needs HTTPS or localhost.
 - **Photos and video:** drawn for this page with the characters of the AmonaVision
   illustrations (flat SVG scenes rendered to PNG and to a short video).
 - **Voices** (synthetic, no real person's voice):
-  - English: [Kokoro TTS](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0).
+  - English and Spanish: [Kokoro TTS](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0).
   - German: [Piper](https://github.com/OHF-Voice/piper1-gpl) with the
     [Thorsten](https://github.com/thorstenMueller/Thorsten-Voice) and
     [Kerstin](https://github.com/rhasspy/dataset-voice-kerstin) voices (CC0 datasets).
