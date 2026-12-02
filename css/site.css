@@ -328,14 +328,24 @@ label.icon-btn:focus-within { outline: 3px solid var(--accent); outline-offset: 
 .arrow.to-right::after { right: 0; border-left: 12px solid var(--accent); }
 .arrow.light::before { background: #e8e8e8; }
 .arrow.to-right.light::after { border-left-color: #e8e8e8; }
+/* Narrow screens: the pictures stack, and each pair of arrows mirrors around the centre line under
+   them: text ↑ | ↓ text, both arrows the same distance from the middle and the same length. */
 @media (max-width: 899px) {
-  .arrows { flex-direction: row; justify-content: center; gap: 28px; padding: 4px 0 18px; }
-  .arrow { padding: 0 0 0 20px; text-align: left; font-size: 0.88rem; max-width: 12rem; min-height: 64px; display: flex; align-items: center; }
+  .arrows { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; padding: 4px 0 18px; }
+  .arrow { padding: 0 0 0 20px; text-align: left; font-size: 0.88rem; min-height: 64px; display: flex; align-items: center; }
+  .arrow span { max-width: 12rem; }
+  .arrow.to-left { padding: 0 20px 0 0; text-align: right; justify-content: flex-end; }
   .arrow::before { left: 6px; right: auto; top: 6px; bottom: 6px; width: 3px; height: auto; }
+  .arrow.to-left::before { left: auto; right: 6px; }
   .arrow::after { left: 0; bottom: auto; border-left: 7.5px solid transparent; border-right: 7.5px solid transparent; border-top: 0; border-bottom: 0; }
-  .arrow.to-left::after { top: -2px; border-right-color: transparent; border-bottom: 12px solid var(--accent); }
+  .arrow.to-left::after { left: auto; right: 0; top: -2px; border-right-color: transparent; border-bottom: 12px solid var(--accent); }
   .arrow.to-right::after { bottom: -2px; border-left-color: transparent; border-top: 12px solid var(--accent); }
   .arrow.to-right.light::after { border-left-color: transparent; border-top-color: #e8e8e8; }
+}
+@media (max-width: 359px) {   /* room for the longest word, "Sprachnachrichten" */
+  .arrows { column-gap: 16px; }
+  .arrow { font-size: 0.78rem; padding-left: 18px; }
+  .arrow.to-left { padding: 0 18px 0 0; }
 }
 .remote { margin: 44px auto 0; max-width: 46rem; text-align: center; color: var(--muted); border-top: 2px dashed #555; padding-top: 18px; }
 
