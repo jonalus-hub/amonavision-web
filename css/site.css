@@ -326,6 +326,9 @@ label.icon-btn:focus-within { outline: 3px solid var(--accent); outline-offset: 
 .arrow::after { content: ""; position: absolute; bottom: -2px; width: 0; height: 0; border-top: 7.5px solid transparent; border-bottom: 7.5px solid transparent; }
 .arrow.to-left::after { left: 0; border-right: 12px solid var(--accent); }
 .arrow.to-right::after { right: 0; border-left: 12px solid var(--accent); }
+/* each line runs from under its head to the far end, so both arrows of a pair span exactly the same stretch */
+.arrow.to-left::before { right: 0; }
+.arrow.to-right::before { left: 0; }
 .arrow.light::before { background: #e8e8e8; }
 .arrow.to-right.light::after { border-left-color: #e8e8e8; }
 /* Narrow screens: the pictures stack, and each pair of arrows mirrors around the centre line under
@@ -335,11 +338,12 @@ label.icon-btn:focus-within { outline: 3px solid var(--accent); outline-offset: 
   .arrow { padding: 0 0 0 20px; text-align: left; font-size: 0.88rem; min-height: 64px; display: flex; align-items: center; }
   .arrow span { max-width: 12rem; }
   .arrow.to-left { padding: 0 20px 0 0; text-align: right; justify-content: flex-end; }
-  .arrow::before { left: 6px; right: auto; top: 6px; bottom: 6px; width: 3px; height: auto; }
-  .arrow.to-left::before { left: auto; right: 6px; }
+  .arrow::before { right: auto; width: 3px; height: auto; }
+  .arrow.to-left::before { left: auto; right: 6px; top: 6px; bottom: 0; }    /* head at the top */
+  .arrow.to-right::before { left: 6px; top: 0; bottom: 6px; }                /* head at the bottom */
   .arrow::after { left: 0; bottom: auto; border-left: 7.5px solid transparent; border-right: 7.5px solid transparent; border-top: 0; border-bottom: 0; }
-  .arrow.to-left::after { left: auto; right: 0; top: -2px; border-right-color: transparent; border-bottom: 12px solid var(--accent); }
-  .arrow.to-right::after { bottom: -2px; border-left-color: transparent; border-top: 12px solid var(--accent); }
+  .arrow.to-left::after { left: auto; right: 0; top: 0; border-left: 7.5px solid transparent; border-right: 7.5px solid transparent; border-bottom: 12px solid var(--accent); }   /* pointing up; all four borders set, or the wide-screen 12px side borders skew the triangle */
+  .arrow.to-right::after { left: 0; bottom: 0; border-left: 7.5px solid transparent; border-right: 7.5px solid transparent; border-top: 12px solid var(--accent); }   /* pointing down */
   .arrow.to-right.light::after { border-left-color: transparent; border-top-color: #e8e8e8; }
 }
 @media (max-width: 359px) {   /* room for the longest word, "Sprachnachrichten" */
